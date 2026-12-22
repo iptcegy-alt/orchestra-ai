@@ -1,0 +1,1 @@
+import fs from 'node:fs';const f=new URL('../data.json',import.meta.url);let db={users:[],agents:[],tasks:[]};try{db=JSON.parse(fs.readFileSync(f))}catch{}export const save=()=>fs.writeFileSync(f,JSON.stringify(db,null,2));export {db};
