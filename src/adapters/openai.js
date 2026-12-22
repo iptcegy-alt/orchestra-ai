@@ -1,0 +1,1 @@
+import {config} from '../config.js';export async function chatgpt(prompt){if(!config.keys.openai)return{configured:false};const r=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:`Bearer ${config.keys.openai}`,'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-4.1-mini',input:prompt})});return r.json()}
