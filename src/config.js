@@ -1,0 +1,1 @@
+export const config={port:+process.env.PORT||3000,sessionSecret:process.env.SESSION_SECRET||'',keys:{openai:process.env.OPENAI_API_KEY||'',gemini:process.env.GEMINI_API_KEY||'',anthropic:process.env.ANTHROPIC_API_KEY||''},telegram:{token:process.env.TELEGRAM_BOT_TOKEN||'',instinctChatId:process.env.INSTINCT_CHAT_ID||''}};
