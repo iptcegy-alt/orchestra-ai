@@ -1,0 +1,1 @@
+export const WORK_TYPES={news:['gemini','chatgpt','claude','muso'],messages:['chatgpt','claude','muso'],emails:['chatgpt','claude','muso'],videos:['chatgpt','gemini','instinct','muso'],images:['chatgpt','gemini','claude','muso']};
