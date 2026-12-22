@@ -1,0 +1,1 @@
+import {db,save} from './store.js';export const listAgents=userId=>db.agents.filter(a=>a.userId===userId);export function renameAgent(userId,id,name){const a=db.agents.find(a=>a.id===id&&a.userId===userId);if(!a)throw Error('not found');a.name=name;save();return a}
