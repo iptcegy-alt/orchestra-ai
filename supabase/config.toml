@@ -1,0 +1,6 @@
+project_id = "kogrttbysruzdukscfqh"
+
+[functions.orchestra]
+verify_jwt = true
+
+
