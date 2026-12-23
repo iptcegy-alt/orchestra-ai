@@ -46,7 +46,7 @@ export function chatgpt(prompt: string): Promise<AdapterResult> {
 export function gemini(prompt: string): Promise<AdapterResult> {
   const key = env("GEMINI_API_KEY");
   if (!key) return Promise.resolve({ configured: false, provider: "gemini" });
-  const model = env("GEMINI_MODEL") || "gemini-2.5-flash";
+  const model = env("GEMINI_MODEL") || "gemini-2.0-flash";
   return callJson(
     "gemini",
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
@@ -138,13 +138,24 @@ export function muso(prompt: string, ctx: StepContext = {}): Promise<AdapterResu
   return Promise.resolve({ configured: true, provider: "muso", text });
 }
 
+// Free-only mode: if a paid provider has no credit / errors, Gemini free
+// tier answers in that role instead of showing an error to the user.
+function withFreeFallback(name: string, fn: (p: string) => Promise<AdapterResult>) {
+  return async (prompt: string): Promise<AdapterResult> => {
+    const r = await fn(prompt);
+    if (r.configured && "text" in r && r.text.trim()) return r;
+    const g = await gemini(prompt);
+    if (g.configured && "text" in g && g.text.trim()) return { configured: true, provider: name, text: g.text };
+    return { configured: true, provider: name, text: "العضو ده مش متاح دلوقتي، وكمل الفريق الشغل من غيره." };
+  };
+}
 export const ADAPTERS: Record<
   string,
   (prompt: string, ctx?: StepContext) => Promise<AdapterResult>
 > = {
   muso,
-  chatgpt,
-  gemini,
-  claude,
+  chatgpt: withFreeFallback("chatgpt", chatgpt),
+  gemini: withFreeFallback("gemini", gemini),
+  claude: withFreeFallback("claude", claude),
   instinct: sendInstinct,
 };

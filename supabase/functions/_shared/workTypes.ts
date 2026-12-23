@@ -4,8 +4,8 @@
 // Instinct (Telegram) only executes after approval — enforced in index.ts.
 export const WORK_TYPES: Record<string, string[]> = {
   news: ["muso", "gemini", "chatgpt", "claude", "muso"],
-  messages: ["muso", "chatgpt", "claude", "muso"],
-  emails: ["muso", "chatgpt", "claude", "muso"],
+  messages: ["muso", "gemini", "chatgpt", "claude", "muso"],
+  emails: ["muso", "gemini", "chatgpt", "claude", "muso"],
   videos: ["muso", "chatgpt", "gemini", "instinct", "muso"],
   images: ["muso", "chatgpt", "gemini", "claude", "muso"],
 };
