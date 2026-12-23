@@ -4,3 +4,6 @@ project_id = "kogrttbysruzdukscfqh"
 verify_jwt = true
 
 
+
+entrypoint = "./functions/orchestra/index.ts"
+
